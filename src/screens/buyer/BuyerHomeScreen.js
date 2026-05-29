@@ -26,6 +26,21 @@ export default function BuyerHomeScreen({ navigation }) {
           <View style={styles.actionGap}>
             <AppButton label="Order History" onPress={() => navigation.navigate("Orders")} />
           </View>
+          <View style={styles.actionGap}>
+            <AppButton label="Shop Now" onPress={() => navigation.navigate("ShopNow")} />
+          </View>
+          <View style={styles.actionGap}>
+            <AppButton label="Order Receipt" onPress={() => navigation.navigate("Receipt", { orderId: "101" })} />
+          </View>
+          <View style={styles.actionGap}>
+            <AppButton label="Product Details" onPress={() => navigation.navigate("ProductDetails", { id: "1" })} />
+          </View>
+          <View style={styles.actionGap}>
+            <AppButton label="Notifications" onPress={() => navigation.navigate("Notifications")} />
+          </View>
+          <View style={styles.actionGap}>
+            <AppButton label="Visit Store" onPress={() => navigation.navigate("VisitStore", { id: "1" })} />
+          </View>
         </View>
 
         <Pressable style={styles.logoutCard} onPress={signOut}>

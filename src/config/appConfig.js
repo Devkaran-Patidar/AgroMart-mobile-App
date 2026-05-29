@@ -1,4 +1,7 @@
+export const API_URL = "http://127.0.0.1:8000";
+
 export const appConfig = {
-  apiBaseUrl: "https://api.example.com",
+  API_URL,
+  apiBaseUrl: API_URL,
   defaultRole: "buyer",
 };

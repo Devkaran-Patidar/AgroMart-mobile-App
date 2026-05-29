@@ -3,8 +3,8 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { useAuth } from "../context/AuthContext";
 import AuthStack from "./AuthStack";
-import BuyerTabs from "./BuyerTabs";
-import FarmerTabs from "./FarmerTabs";
+import BuyerNavigator from "./BuyerNavigator";
+import FarmerNavigator from "./FarmerNavigator";
 
 const Stack = createNativeStackNavigator();
 
@@ -15,9 +15,9 @@ export default function RootNavigator() {
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       {isSignedIn ? (
         role === "farmer" ? (
-          <Stack.Screen name="FarmerApp" component={FarmerTabs} />
+          <Stack.Screen name="FarmerApp" component={FarmerNavigator} />
         ) : (
-          <Stack.Screen name="BuyerApp" component={BuyerTabs} />
+          <Stack.Screen name="BuyerApp" component={BuyerNavigator} />
         )
       ) : (
         <Stack.Screen name="Auth" component={AuthStack} />

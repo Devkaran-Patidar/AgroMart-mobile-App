@@ -1,23 +1,11 @@
 import React from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 import AppButton from "../../components/common/AppButton";
 import { colors, radius, spacing } from "../../constants/theme";
 
-const highlights = [
-  {
-    title: "Fresh inventory",
-    text: "See what is available now from nearby farmers and local sellers.",
-  },
-  {
-    title: "Direct ordering",
-    text: "Place an order without extra steps and follow it through checkout.",
-  },
-  {
-    title: "Built for both sides",
-    text: "Switch between buyer and farmer flows without leaving the app.",
-  },
-];
+
 
 const stats = [
   { value: "120+", label: "active sellers" },
@@ -26,6 +14,7 @@ const stats = [
 ];
 
 export default function HomeScreen({ onPrimaryAction, onSecondaryAction }) {
+  const navigation = useNavigation();
   return (
     <View style={styles.page}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -40,9 +29,6 @@ export default function HomeScreen({ onPrimaryAction, onSecondaryAction }) {
         <View style={styles.heroCard}>
           <Text style={styles.kicker}>Fresh food, direct from the source</Text>
           <Text style={styles.title}>A cleaner way to buy and sell farm products.</Text>
-          <Text style={styles.subtitle}>
-            Discover nearby produce, manage orders, and keep farmer and buyer workflows in one simple app.
-          </Text>
 
           <View style={styles.actionsRow}>
             {onPrimaryAction ? <AppButton label="Get Started" onPress={onPrimaryAction} /> : null}
@@ -63,17 +49,28 @@ export default function HomeScreen({ onPrimaryAction, onSecondaryAction }) {
           </View>
         </View>
 
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Why it works</Text>
-          <Text style={styles.sectionSubtitle}>A focused experience for buyers and farmers.</Text>
+       
+        <View style={styles.exploreRow}>
+          <Pressable style={styles.exploreCard} onPress={() => navigation.navigate("About")}>
+            <Text style={styles.exploreCardTitle}>About Us</Text>
+          </Pressable>
+          <Pressable style={styles.exploreCard} onPress={() => navigation.navigate("Features")}>
+            <Text style={styles.exploreCardTitle}>Key Features</Text>
+          </Pressable>
         </View>
-
-        {highlights.map((item) => (
-          <View key={item.title} style={styles.featureCard}>
-            <Text style={styles.featureTitle}>{item.title}</Text>
-            <Text style={styles.featureText}>{item.text}</Text>
-          </View>
-        ))}
+        <View style={styles.exploreRow}>
+          <Pressable style={styles.exploreCard} onPress={() => navigation.navigate("ProductLanding")}>
+            <Text style={styles.exploreCardTitle}>Our Products</Text>
+          </Pressable>
+          <Pressable style={styles.exploreCard} onPress={() => navigation.navigate("Contact")}>
+            <Text style={styles.exploreCardTitle}>Contact Info</Text>
+          </Pressable>
+        </View>
+        <View style={styles.exploreRow}>
+          <Pressable style={[styles.exploreCard, { flex: 1 }]} onPress={() => navigation.navigate("ContactForm")}>
+            <Text style={styles.exploreCardTitle}>Get in Touch (Contact Form)</Text>
+          </Pressable>
+        </View>
       </ScrollView>
     </View>
   );
@@ -203,5 +200,26 @@ const styles = StyleSheet.create({
   featureText: {
     color: colors.muted,
     lineHeight: 20,
+  },
+  exploreRow: {
+    flexDirection: "row",
+    gap: spacing.sm,
+    marginBottom: spacing.sm,
+  },
+  exploreCard: {
+    flex: 1,
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 60,
+  },
+  exploreCardTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: colors.primary,
   },
 });

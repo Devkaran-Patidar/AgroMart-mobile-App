@@ -27,6 +27,15 @@ export default function FarmerHomeScreen({ navigation }) {
           <View style={styles.actionGap}>
             <AppButton label="Orders" onPress={() => navigation.navigate("Orders")} />
           </View>
+          <View style={styles.actionGap}>
+            <AppButton label="Farmer Earnings" onPress={() => navigation.navigate("FarmerEarnings")} />
+          </View>
+          <View style={styles.actionGap}>
+            <AppButton label="Product Details (Farmer)" onPress={() => navigation.navigate("FarmerProductDetails", { id: "1" })} />
+          </View>
+          <View style={styles.actionGap}>
+            <AppButton label="Edit Product" onPress={() => navigation.navigate("EditProduct", { id: "1" })} />
+          </View>
         </View>
 
         <Pressable style={styles.logoutCard} onPress={signOut}>

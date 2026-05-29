@@ -11,29 +11,29 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation } from "@react-navigation/native";
-import { API_URL } from "../config";
+import { API_URL } from "../../config/appConfig";
+import { useAuth } from "../../context/AuthContext";
 
-export default function Login({ islogin, setIslogin }) {
+export default function Login() {
   const navigation = useNavigation();
+  const { signIn } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   useEffect(() => {
     const checkLogin = async () => {
-      if (islogin) {
+      const islogin = await AsyncStorage.getItem("islogin");
+      if (islogin === "true") {
         const role = await AsyncStorage.getItem("role");
-
-        if (role === "farmer") {
-          navigation.navigate("FarmerHome");
-        } else if (role === "buyer") {
-          navigation.navigate("BuyerHome");
+        if (role) {
+          signIn(role.toLowerCase());
         }
       }
     };
 
     checkLogin();
-  }, [islogin]);
+  }, []);
 
   const handleLogin = async () => {
     const data = {
@@ -65,17 +65,8 @@ export default function Login({ islogin, setIslogin }) {
       await AsyncStorage.setItem("role", result.user.role);
       await AsyncStorage.setItem("userId", String(result.user.id));
 
-      setIslogin(true);
-
       const role = result.user.role.toLowerCase();
-
-      if (role === "farmer") {
-        navigation.navigate("FarmerHome");
-      } else if (role === "buyer") {
-        navigation.navigate("BuyerHome");
-      } else {
-        Alert.alert("Error", `Unknown role: ${role}`);
-      }
+      signIn(role);
     } catch (error) {
       console.error(error);
       Alert.alert("Error", "Something went wrong!");
